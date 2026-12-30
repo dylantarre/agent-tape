@@ -21,10 +21,24 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ matrix.node }}
-      - name: Install ffmpeg
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+      # Homebrew has no ready-made ffmpeg for Intel Macs and spends the whole job compiling it.
+      - name: Install ffmpeg (Mac)
+        if: runner.os == 'macOS'
         run: |
-          if command -v ffmpeg; then exit 0; fi
-          if [ "$RUNNER_OS" = "macOS" ]; then brew install ffmpeg; else sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          mkdir -p "$RUNNER_TEMP/ffmpeg" && cd "$RUNNER_TEMP/ffmpeg"
+          for tool in ffmpeg ffprobe; do
+            curl -sSfL --retry 3 -o "$tool.gz" "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/$tool-darwin-x64.gz"
+          done
+          shasum -a 256 -c - <<'EOF'
+          929b375c1182d956c51f7ac25e0b2b0411fb01f6f407aa15c9758efeb4242106  ffmpeg.gz
+          d4da574d6e2e197bd259b47d69cf262df9e312af24ad960444f6d806d3d4c186  ffprobe.gz
+          EOF
+          gunzip ffmpeg.gz ffprobe.gz && chmod +x ffmpeg ffprobe
+          ./ffmpeg -version | head -1 && ./ffprobe -version | head -1
+          echo "$PWD" >> "$GITHUB_PATH"
       - run: npm test
       - name: Install it the way people will
         run: |
