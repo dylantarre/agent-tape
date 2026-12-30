@@ -1,0 +1,17 @@
+name: Support another agent
+description: Ask Tape to recognize a coding agent other than Claude Code and Codex
+labels: [agent]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Where does it keep its logs, and what does one line look like?
+      description: Tape matches saves to agents from the logs they already write. Replace anything private with made-up text.
+    validations:
+      required: true

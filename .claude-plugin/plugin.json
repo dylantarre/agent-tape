@@ -1,0 +1,10 @@
+{
+  "name": "tape",
+  "version": "0.1.0",
+  "description": "Rewind and review everything your agents make. Recap any stretch of time, pick up the notes you left while reviewing, and open any moment, all from the chat.",
+  "author": { "name": "Dylan Tarre", "url": "https://github.com/dylantarre" },
+  "homepage": "https://github.com/dylantarre/agent-tape",
+  "repository": "https://github.com/dylantarre/agent-tape",
+  "license": "MIT",
+  "keywords": ["review", "code-review", "history", "undo", "timeline", "assets", "agents"]
+}

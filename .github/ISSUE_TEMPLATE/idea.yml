@@ -1,0 +1,15 @@
+name: Idea
+description: Something that would help you keep up with your agents
+labels: [idea]
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: What were you trying to review, find, or share?
+      description: The moment matters more than the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would have helped?

@@ -1,0 +1,27 @@
+name: Something is wrong
+description: Tape did something it shouldn't, or didn't do something it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Leave out private code, file names, and screenshots of private work.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: macOS 26, Node 24, Tape 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Anything Tape printed in the terminal
+      render: text

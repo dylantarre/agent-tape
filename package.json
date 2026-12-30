@@ -1,0 +1,42 @@
+{
+  "name": "agent-tape",
+  "version": "0.1.0",
+  "description": "See everything your coding agents made, and rewind any of it. Every code change, picture, and video on one timeline.",
+  "type": "module",
+  "bin": {
+    "tape": "tape.mjs"
+  },
+  "files": [
+    "*.mjs",
+    "web",
+    "skills",
+    ".claude-plugin",
+    ".mcp.json",
+    "NOTICE.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "start": "node tape.mjs",
+    "test": "node --test"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "ai-agents",
+    "code-review",
+    "undo",
+    "timeline",
+    "local-history"
+  ],
+  "license": "MIT",
+  "author": "Dylan Tarre",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dylantarre/agent-tape.git"
+  },
+  "homepage": "https://github.com/dylantarre/agent-tape#readme",
+  "bugs": "https://github.com/dylantarre/agent-tape/issues"
+}

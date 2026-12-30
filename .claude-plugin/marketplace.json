@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agent-tape",
+  "description": "Tape: rewind and review everything your agents make.",
+  "owner": { "name": "Dylan Tarre", "url": "https://github.com/dylantarre" },
+  "plugins": [
+    {
+      "name": "tape",
+      "description": "Recap any stretch of agent work, pick up the notes you left while reviewing, and open any moment in the viewer.",
+      "version": "0.1.0",
+      "author": { "name": "Dylan Tarre", "url": "https://github.com/dylantarre" },
+      "category": "productivity",
+      "source": "./",
+      "homepage": "https://github.com/dylantarre/agent-tape"
+    }
+  ]
+}

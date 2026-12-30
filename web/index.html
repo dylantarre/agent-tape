@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tape</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tape" content="__TOKEN__">
+<link rel="icon" href="/web/icon.svg">
+<link rel="stylesheet" href="/web/fonts.css">
+<link rel="stylesheet" href="/web/app.css">
+<script src="/web/theme.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" rx="3" class="b1"/><rect x="14" width="4" height="16" fill="#ffd21f"/></svg>Tape</div>
+    <div id="mode"></div>
+    <div id="crumb"></div>
+    <div id="proj"></div>
+    <div class="sp"></div>
+    <div id="range"></div>
+    <div class="sp"></div>
+    <button class="btn quiet" id="unprot" aria-expanded="false" aria-controls="pop" hidden></button>
+    <div class="live" id="live"><i></i><span></span></div>
+    <button class="btn" id="share-b"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v7h14v-7"/></svg>Share</button>
+    <button class="btn quiet sq" id="theme" aria-label="Light or dark" title="Light or dark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18"/></svg></button>
+    <button class="btn quiet sq" id="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+    <div id="pop" hidden><p>Tape can't bring these back</p><ul></ul></div>
+  </header>
+  <aside></aside>
+  <main id="view"></main>
+  <footer aria-label="Timeline">
+    <div class="ctl">
+      <div class="keys" id="keys"></div>
+      <div id="clock"></div>
+      <div id="count"></div>
+      <div id="extra"></div>
+      <div class="sp"></div>
+      <div class="key" id="key"></div>
+      <div class="zoom"><button class="btn quiet sq" id="zout" aria-label="Zoom out" title="Zoom out (-)">−</button><input id="zoom" type="range" min="0" max="1" step="0.005" aria-label="Timeline zoom"><button class="btn quiet sq" id="zin" aria-label="Zoom in" title="Zoom in (+)">+</button></div>
+      <button class="btn" id="bNow"></button>
+    </div>
+    <div id="strip" role="slider" tabindex="0" aria-label="Timeline"><canvas></canvas><div id="tip" hidden></div></div>
+  </footer>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="keysheet"></dialog>
+<script type="module" src="/web/main.js"></script>
+</body>
+</html>
